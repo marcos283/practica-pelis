@@ -3,6 +3,7 @@ import Hero from './components/Hero';
 import MovieGrid from './components/MovieGrid';
 import SearchBar from './components/SearchBar';
 import Loading from './components/Loading';
+import MovieModal from './components/MovieModal';
 import { getPopularMovies, getTrendingMovies, searchMovies } from './services/tmdb';
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
   const [searchResults, setSearchResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedMovie, setSelectedMovie] = useState(null);
 
   useEffect(() => {
     loadMovies();
@@ -73,6 +75,7 @@ function App() {
             <MovieGrid
               movies={searchResults}
               title={`Resultados para "${searchQuery}"`}
+              onMovieClick={setSelectedMovie}
             />
           ) : (
             <div className="text-center py-20">
@@ -83,8 +86,16 @@ function App() {
           )
         ) : (
           <>
-            <MovieGrid movies={trendingMovies} title="🔥 Tendencias Hoy" />
-            <MovieGrid movies={popularMovies} title="⭐ Películas Populares" />
+            <MovieGrid
+              movies={trendingMovies}
+              title="🔥 Tendencias Hoy"
+              onMovieClick={setSelectedMovie}
+            />
+            <MovieGrid
+              movies={popularMovies}
+              title="⭐ Películas Populares"
+              onMovieClick={setSelectedMovie}
+            />
           </>
         )}
       </div>
@@ -93,6 +104,14 @@ function App() {
       <footer className="text-center py-8 text-gray-500 text-sm">
         <p>Powered by The Movie Database (TMDB) API</p>
       </footer>
+
+      {/* Movie Modal */}
+      {selectedMovie && (
+        <MovieModal
+          movie={selectedMovie}
+          onClose={() => setSelectedMovie(null)}
+        />
+      )}
     </div>
   );
 }

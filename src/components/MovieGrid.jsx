@@ -1,6 +1,6 @@
 import MovieCard from './MovieCard';
 
-const MovieGrid = ({ movies, title }) => {
+const MovieGrid = ({ movies, title, onMovieClick }) => {
   return (
     <section className="max-w-7xl mx-auto px-6 mb-12">
       <h2 className="text-3xl font-bold mb-8 text-shadow">
@@ -18,7 +18,7 @@ const MovieGrid = ({ movies, title }) => {
               animationFillMode: 'forwards',
             }}
           >
-            <MovieCard movie={movie} />
+            <MovieCard movie={movie} onClick={onMovieClick} />
           </div>
         ))}
       </div>

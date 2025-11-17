@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import VanillaTilt from 'vanilla-tilt';
 import { getImageUrl } from '../services/tmdb';
 
-const MovieCard = ({ movie }) => {
+const MovieCard = ({ movie, onClick }) => {
   const tiltRef = useRef(null);
   const [imageLoaded, setImageLoaded] = useState(false);
 
@@ -30,6 +30,7 @@ const MovieCard = ({ movie }) => {
   return (
     <div
       ref={tiltRef}
+      onClick={() => onClick && onClick(movie)}
       className="relative group cursor-pointer transform transition-all duration-300"
     >
       <div className="relative overflow-hidden rounded-xl shadow-2xl">
@@ -69,6 +70,11 @@ const MovieCard = ({ movie }) => {
           <p className="text-xs text-gray-400 mt-2 line-clamp-3">
             {movie.overview || 'Sin descripción disponible'}
           </p>
+          <div className="mt-3 text-center">
+            <span className="text-xs glass-effect px-3 py-1 rounded-full inline-block">
+              Click para ver más 👆
+            </span>
+          </div>
         </div>
 
         {/* Shine Effect on Hover */}
